@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tudo sobre mim — Ana Clara</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Barlow+Condensed:wght@300;400;500&display=swap');
+
+:root {
+  --blue: #8dbff0;
+  --dark: #32669b;
+  --pale: #dff5fc;
+  --cream: #faf9f3;
+  --ink: #5d91c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #d9eaf2;
+  color: var(--ink);
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+.deck {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 18px 82px;
+}
+
+.slide {
+  position: relative;
+  display: none;
+  width: min(100%, 1200px);
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  padding: 5.2% 5.6%;
+  background: var(--pale);
+  box-shadow: 0 18px 55px #315a7730;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide.cream {
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(#e8e7df80 1px, transparent 1px),
+    linear-gradient(90deg, #e8e7df80 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
+.topline,
+.bottomline {
+  position: absolute;
+  left: 3.2%;
+  right: 3.2%;
+  display: flex;
+  justify-content: space-between;
+  font: 500 clamp(10px, 1.55vw, 20px) Arial, sans-serif;
+  color: var(--dark);
+}
+
+.topline {
+  top: 4%;
+}
+
+.bottomline {
+  bottom: 4%;
+}
+
+.script {
+  font-family: 'Allura', 'Brush Script MT', cursive;
+  color: var(--dark);
+  font-weight: 400;
+  line-height: .9;
+}
+
+.cover-title {
+  position: absolute;
+  left: 13%;
+  top: 31%;
+  width: 74%;
+  text-align: center;
+  font-size: clamp(60px, 12vw, 150px);
+}
+
+.cover-small {
+  position: absolute;
+  left: 18%;
+  top: 27%;
+  font-size: clamp(32px, 6vw, 72px);
+}
+
+.bow {
+  position: absolute;
+  right: 12%;
+  top: 28%;
+  font-size: clamp(40px, 6vw, 76px);
+  color: var(--dark);
+}
+
+.section-title {
+  font-size: clamp(48px, 8vw, 94px);
+  margin: 0 0 3%;
+  white-space: nowrap;
+}
+
+.copy {
+  font-size: clamp(10px, 1.45vw, 17px);
+  line-height: 1.22;
+  font-weight: 400;
+  color: #5688b7;
+}
+
+.copy p {
+  margin: 0 0 .25em;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  gap: 3%;
+  height: 100%;
+  align-items: center;
+}
+
+.two-col .copy {
+  max-height: 80%;
+  overflow: hidden;
+}
+
+.side-art {
+  font-size: clamp(100px, 18vw, 220px);
+  text-align: center;
+  line-height: 1.2;
+  color: #8dbff0;
+  text-shadow: 2px 2px 0 var(--dark);
+}
+
+.center-copy {
+  max-width: 78%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.center-copy .section-title {
+  margin-bottom: 2%;
+}
+
+.wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 7%;
+  background: var(--blue);
+  border-radius: 48% 48% 0 0 / 35% 35% 0 0;
+}
+
+.wave:before {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: -20px;
+  height: 35px;
+  background:
+    radial-gradient(circle at 18px 28px, var(--blue) 18px, transparent 19px)
+    0 0 / 36px 36px repeat-x;
+}
+
+.star-art {
+  font-size: clamp(70px, 13vw, 155px);
+  color: #8bbdf0;
+  text-shadow: 2px 2px 0 var(--dark);
+  text-align: center;
+}
+
+.flowers {
+  font-size: clamp(55px, 10vw, 120px);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.end-title {
+  position: absolute;
+  inset: 32% 0 auto;
+  text-align: center;
+  font-size: clamp(85px, 15vw, 180px);
+}
+
+.controls {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fffE;
+  padding: 9px 14px;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px #183b5525;
+  z-index: 5;
+}
+
+button {
+  border: 0;
+  background: var(--dark);
+  color: white;
+  border-radius: 22px;
+  padding: 9px 17px;
+  font: 500 14px Arial;
+  cursor: pointer;
+}
+
+#counter {
+  font: 14px Arial;
+  color: var(--dark);
+  min-width: 48px;
+  text-align: center;
+}
+
+@media(max-width:650px) {
+  .deck {
+    padding: 8px 5px 78px;
+  }
+
+  .slide {
+    padding: 5%;
+  }
+
+  .copy {
+    font-size: clamp(7px, 1.7vw, 11px);
+  }
+
+  .section-title {
+    font-size: clamp(35px, 7vw, 55px);
+  }
+
+  .two-col {
+    gap: 1%;
+  }
+
+  .side-art {
+    font-size: 17vw;
+  }
+
+  .center-copy {
+    max-width: 94%;
+  }
+
+  .topline,
+  .bottomline {
+    font-size: 8px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .deck {
+    display: block;
+    padding: 0;
+  }
+
+  .slide,
+  .slide.active {
+    display: block !important;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+  .controls {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="deck">
+
+<!-- SLIDE 1 - CAPA -->
+<section class="slide active">
+
+  <div class="topline">
+    <span>HERE’S MY STORY</span>
+    <span>-</span>
+    <span>ONE SLIDE AT A TIME</span>
+  </div>
+
+  <div class="cover-small script">tudo</div>
+
+  <h1 class="cover-title script">sobre mim</h1>
+
+  <div class="bow">🎀</div>
+
+  <div class="bottomline">
+    <span>HERE’S MY STORY</span>
+    <span>-</span>
+    <span>ONE SLIDE AT A TIME</span>
+  </div>
+
+</section>
+
+
+<!-- SLIDE 2 - QUEM SOU EU -->
+<section class="slide cream">
+
+  <div class="two-col">
+
+    <div class="copy">
+
+      <p>MEU NOME É ANA CLARA ALVES BASTOS, TENHO 18 ANOS E ESTUDO NO TERCEIRO ANO E.</p>
+
+      <p>NASCI EM SÃO JOSÉ DOS PINHAIS, NO PARANÁ, E ATÉ HOJE MORO NA REGIÃO METROPOLITANA DE SÃO JOSÉ DOS PINHAIS.</p>
+
+      <p>MORO COM MINHA MÃE, MINHA IRMÃ E MINHA AVÓ, TRÊS MULHERES QUE SÃO MUITO IMPORTANTES NA MINHA VIDA.</p>
+
+      <p>MINHA CASA SEMPRE FOI CHEIA DE CONVERSA, CUIDADO E APRENDIZADO.</p>
+
+      <p>MINHA AVÓ ME ENSINOU MUITO SOBRE RESPEITO E PACIÊNCIA.</p>
+
+      <p>MINHA MÃE ME ENSINOU A SER FORTE E A NÃO DESISTIR DAS COISAS.</p>
+
+      <p>MINHA IRMÃ É MINHA COMPANHEIRA DE TODOS OS DIAS.</p>
+
+      <p>CRESCER RODEADA POR ELAS ME FEZ SER QUEM EU SOU HOJE.</p>
+
+      <p>UMA LEMBRANÇA MARCANTE DA MINHA INFÂNCIA FOI QUANDO EU DISCUTI COM UM PROFESSOR E EU ESTAVA CERTA.</p>
+
+      <p>NA HORA EU FIQUEI COM VERGONHA E COM MEDO, MAS TAMBÉM SENTI ORGULHO.</p>
+
+      <p>EU APRENDI QUE POSSO DEFENDER O QUE EU PENSO, COM RESPEITO.</p>
+
+      <p>APRENDI QUE TER VOZ TAMBÉM É UMA FORMA DE APRENDER.</p>
+
+      <p>ESSA LEMBRANÇA ME ACOMPANHA ATÉ HOJE NA ESCOLA.</p>
+
+      <p>ELA ME LEMBRA QUE EU NÃO PRECISO TER MEDO DE FALAR.</p>
+
+      <p>MINHAS RAÍZES ESTÃO EM SÃO JOSÉ DOS PINHAIS, NA MINHA FAMÍLIA E NA MINHA HISTÓRIA.</p>
+
+      <p>E É A PARTIR DELAS QUE EU SIGO CONSTRUINDO MEU FUTURO.</p>
+
+    </div>
+
+    <div>
+      <h2 class="section-title script">quem sou eu</h2>
+      <div class="star-art">✧</div>
+    </div>
+
+  </div>
+
+  <div class="wave"></div>
+
+</section>
+
+
+<!-- SLIDE 3 - APRENDIZAGENS -->
+<section class="slide">
+
+  <div class="two-col">
+
+    <div>
+
+      <h2 class="section-title script">aprendizagens</h2>
+
+      <div class="copy">
+
+        <p>JÁ ESTUDEI NAS ESCOLAS CASTRO ALVES E COSTA VIANA.</p>
+
+        <p>CADA ESCOLA ME DEIXOU UMA LEMBRANÇA E UM APRENDIZADO DIFERENTE.</p>
+
+        <p>NO CASTRO ALVES EU COMECEI A ENTENDER MELHOR COMO EU FUNCIONAVA NA ESCOLA.</p>
+
+        <p>NO COSTA VIANA EU APRENDI A ME VIRAR MAIS SOZINHA E A TER MAIS RESPONSABILIDADE.</p>
+
+        <p>MINHA MATÉRIA FAVORITA É HISTÓRIA.</p>
+
+        <p>EU GOSTO DE HISTÓRIA PORQUE NÃO TEM CÁLCULOS E NEM PROGRAMAÇÃO.</p>
+
+        <p>EU GOSTO DE ENTENDER COMO AS PESSOAS VIVIAM ANTES.</p>
+
+        <p>GOSTO DE OUVIR AS HISTÓRIAS, ENTENDER OS MOTIVOS E LIGAR COM O PRESENTE.</p>
+
+        <p>HISTÓRIA ME FAZ PENSAR, E NÃO SÓ DECORAR.</p>
+
+        <p>JÁ MATEMÁTICA SEMPRE FOI MINHA MAIOR DIFICULDADE.</p>
+
+        <p>OS CÁLCULOS ME TRAVAVAM E ME DEIXAVAM NERVOSA.</p>
+
+        <p>MUITAS VEZES EU PENSAVA QUE NÃO ERA PRA MIM.</p>
+
+        <p>A MINHA FORMA DE SUPERAR FOI IGNORAR ESSA MATÉRIA POR UM TEMPO.</p>
+
+        <p>EU PAREI DE ME COBRAR TANTO E FOQUEI NO QUE EU CONSEGUIA FAZER.</p>
+
+        <p>ISSO ME AJUDOU A NÃO DESISTIR DA ESCOLA POR CAUSA DE UMA MATÉRIA.</p>
+
+        <p>UM PROFESSOR QUE ME MARCOU MUITO FOI MEU PROFESSOR DE PROJETO DE VIDA.</p>
+
+        <p>ELE ME FEZ PENSAR NO MEU FUTURO DE UM JEITO MAIS LEVE.</p>
+
+        <p>ELE ME MOSTROU QUE EU POSSO PLANEJAR SEM TER TANTA PRESSÃO.</p>
+
+        <p>EU APRENDO MELHOR ESCREVENDO E ESTUDANDO.</p>
+
+        <p>QUANDO EU ESCREVO, EU CONSIGO ORGANIZAR O QUE ESTOU PENSANDO.</p>
+
+        <p>ESTUDAR ESCREVENDO ME AJUDA A LEMBRAR MAIS FÁCIL.</p>
+
+        <p>HOJE EU ENTENDO QUE CADA PESSOA APRENDE DE UM JEITO.</p>
+
+        <p>E O MEU JEITO É ESCREVENDO, COM CALMA E NO MEU RITMO.</p>
+
+      </div>
+    </div>
+
+    <div class="star-art">
+      🌈<br>☆
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SLIDE 4 - PERSONALIDADES -->
+<section class="slide cream">
+
+  <div class="center-copy">
+
+    <h2 class="section-title script">personalidades</h2>
+
+    <div class="copy">
+
+      <p>EU SOU UMA PESSOA QUE GOSTA DE SENTIR AS COISAS DE VERDADE.</p>
+
+      <p>NÃO SOU DE FINGIR QUE ESTÁ TUDO BEM QUANDO NÃO ESTÁ.</p>
+
+      <p>UMA MÚSICA QUE EU GOSTO MUITO É “JOGA O BIQUÍNI”.</p>
+
+      <p>ELA ME DEIXA MAIS LEVE E ME DISTRAI UM POUCO.</p>
+
+      <p>GOSTO DE LER ROMANCE.</p>
+
+      <p>NOS ROMANCES EU CONSIGO ENTRAR EM OUTRA HISTÓRIA E ESQUECER UM POUCO DA MINHA.</p>
+
+      <p>NÃO PRATICO ESPORTE.</p>
+
+      <p>NÃO JOGO JOGOS.</p>
+
+      <p>TAMBÉM NÃO TENHO O COSTUME DE FAZER ARTE.</p>
+
+      <p>FORA DA ESCOLA, MUITAS VEZES EU CHORO.</p>
+
+      <p>CHORAR É A FORMA QUE EU ENCONTRO DE DESABAFAR.</p>
+
+      <p>ÀS VEZES É CANSAÇO, ÀS VEZES É SAUDADE, ÀS VEZES É SÓ VONTADE DE CHORAR MESMO.</p>
+
+      <p>EU NÃO TENHO VERGONHA DE ADMITIR ISSO.</p>
+
+      <p>MEUS VALORES MAIS IMPORTANTES SÃO FAMÍLIA E PÁTRIA.</p>
+
+      <p>FAMÍLIA PORQUE É QUEM ESTÁ COMIGO TODOS OS DIAS.</p>
+
+      <p>MINHA MÃE, MINHA IRMÃ E MINHA AVÓ SÃO MINHA BASE.</p>
+
+      <p>PÁTRIA PORQUE EU ACREDITO EM RESPEITAR ONDE EU VIVO.</p>
+
+      <p>ACREDITO EM TER ORGULHO DAS MINHAS RAÍZES.</p>
+
+      <p>UMA HABILIDADE QUE EU TENHO É ME DEFENDER.</p>
+
+      <p>EU APRENDI A NÃO DEIXAR NINGUÉM ME DIMINUIR.</p>
+
+      <p>APRENDI A FALAR QUANDO ALGO NÃO ESTÁ CERTO.</p>
+
+      <p>ISSO FAZ PARTE DE QUEM EU SOU.</p>
+
+      <p>EU SOU SENSÍVEL, MAS TAMBÉM SOU FORTE DO MEU JEITO.</p>
+
+    </div>
+
+  </div>
+
+  <div class="wave"></div>
+
+  <div class="bow" style="left:8%;right:auto;top:12%">🎀</div>
+
+</section>
+
+
+<!-- SLIDE 5 - PLANOS E SONHOS -->
+<section class="slide">
+
+  <div class="two-col">
+
+    <div>
+
+      <h2 class="section-title script">planos e sonhos</h2>
+
+      <div class="copy">
+
+        <p>MINHA META DE CURTO PRAZO É ME FORMAR NO ENSINO MÉDIO EM JANEIRO DE 2027.</p>
+
+        <p>EU QUERO TERMINAR ESSE ANO BEM, DO MEU JEITO.</p>
+
+        <p>QUERO OLHAR PARA TRÁS E DIZER QUE EU CONSEGUI.</p>
+
+        <p>TAMBÉM QUERO APRENDER ALGO NOVO ANTES DE TERMINAR.</p>
+
+        <p>DEPOIS DO TERCEIRO ANO, EU QUERO FAZER CURSO DE ENFERMAGEM.</p>
+
+        <p>MEU SONHO É SER TÉCNICA DE ENFERMAGEM.</p>
+
+        <p>EU QUERO TRABALHAR CUIDANDO DE PESSOAS.</p>
+
+        <p>QUERO SER AQUELA PESSOA QUE AJUDA QUANDO ALGUÉM ESTÁ COM MEDO OU COM DOR.</p>
+
+        <p>EU SEI QUE NÃO VAI SER FÁCIL, MAS EU QUERO TENTAR.</p>
+
+        <p>UM LUGAR QUE EU SONHO EM CONHECER É A ITÁLIA.</p>
+
+        <p>EU IMAGINO AS RUAS, AS COMIDAS E AS HISTÓRIAS DE LÁ.</p>
+
+        <p>VIAJAR PARA A ITÁLIA SERIA UM SONHO REALIZADO.</p>
+
+        <p>PARA ENCERRAR, EU QUERO DEIXAR UMA MENSAGEM VERDADEIRA.</p>
+
+        <p>O ENSINO MÉDIO É HORRÍVEL, MAS TUDO PASSA.</p>
+
+        <p>TUDO QUE FOI DIFÍCIL UM DIA VIRA LEMBRANÇA.</p>
+
+        <p>E SE EU CONSEGUI CHEGAR ATÉ AQUI, EU CONSIGO IR ALÉM.</p>
+
+      </div>
+
+    </div>
+
+    <div class="flowers">
+      ✦<br>
+      🌸 🌼<br>
+      🌼 🌸
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SLIDE 6 - AGRADECIMENTO -->
+<section class="slide">
+
+  <div class="topline">
+    <span>ESSA SOU EU</span>
+    <span>-</span>
+  </div>
+
+  <h1 class="end-title script">obrigada 🎀</h1>
+
+  <div class="bottomline">
+    <span>ESSA SOU EU</span>
+    <span>TERCEIRO ANO E<br>NÚMERO: 09</span>
+    <span>ANA ALVES</span>
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- BOTÕES DE NAVEGAÇÃO -->
+<nav class="controls" aria-label="Navegação dos slides">
+
+  <button id="prev" type="button">
+    ← Anterior
+  </button>
+
+  <span id="counter">1 / 6</span>
+
+  <button id="next" type="button">
+    Próximo →
+  </button>
+
+</nav>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+const slides = [...document.querySelectorAll('.slide')];
+
+let current = 0;
+
+function show(n) {
+
+  current = (n + slides.length) % slides.length;
+
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === current);
+  });
+
+  document.getElementById('counter').textContent =
+    `${current + 1} / ${slides.length}`;
+
+}
+
+document.getElementById('prev').addEventListener('click', () => {
+  show(current - 1);
+});
+
+document.getElementById('next').addEventListener('click', () => {
+  show(current + 1);
+});
+
+document.addEventListener('keydown', e => {
+
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    show(current + 1);
+  }
+
+  if (e.key === 'ArrowLeft') {
+    show(current - 1);
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+
